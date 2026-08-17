@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cloud Events AWS User Group</title>
+<style>
+  :root {
+    --squid-ink: #0a1a2b;
+    --navy: #16324f;
+    --orange: #ff9900;
+    --orange-dark: #e88a00;
+    --paper: #fafaf8;
+    --line: #e2e5e9;
+    --text-muted: #5b6b7a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--paper);
+    color: var(--squid-ink);
+    line-height: 1.5;
+  }
+
+  header {
+    background: var(--squid-ink);
+    color: white;
+    padding: 20px 6vw;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 3px solid var(--orange);
+  }
+
+  .brand {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+  }
+
+  .brand-mark {
+    font-weight: 800;
+    font-size: 1.3rem;
+    letter-spacing: -0.5px;
+  }
+
+  .brand-mark span { color: var(--orange); }
+
+  .brand-sub {
+    font-size: 0.75rem;
+    color: #9fb3c8;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+  }
+
+  nav a {
+    color: #cdd9e5;
+    text-decoration: none;
+    margin-left: 28px;
+    font-size: 0.9rem;
+    font-weight: 500;
+  }
+  nav a:hover, nav a:focus-visible { color: var(--orange); }
+
+  .hero {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--squid-ink) 100%);
+    color: white;
+    padding: 72px 6vw 56px;
+    text-align: left;
+  }
+
+  .eyebrow {
+    color: var(--orange);
+    font-weight: 700;
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .hero h1 {
+    font-size: clamp(2rem, 4vw, 3rem);
+    margin-top: 12px;
+    max-width: 720px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+  }
+
+  .hero p {
+    margin-top: 16px;
+    max-width: 560px;
+    color: #b9c8d6;
+    font-size: 1.05rem;
+  }
+
+  .hero-cta {
+    margin-top: 32px;
+    display: inline-block;
+    background: var(--orange);
+    color: var(--squid-ink);
+    font-weight: 700;
+    text-decoration: none;
+    padding: 13px 28px;
+    border-radius: 4px;
+    font-size: 0.95rem;
+  }
+  .hero-cta:hover, .hero-cta:focus-visible { background: var(--orange-dark); }
+
+  main {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 56px 6vw;
+  }
+
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 28px;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 14px;
+  }
+
+  .section-head h2 {
+    font-size: 1.5rem;
+    color: var(--squid-ink);
+  }
+
+  .section-head span {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+  }
+
+  .events {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .event {
+    display: grid;
+    grid-template-columns: 100px 1fr auto;
+    gap: 24px;
+    align-items: center;
+    padding: 22px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .event:last-child { border-bottom: none; }
+
+  .event-date {
+    background: var(--squid-ink);
+    color: white;
+    border-radius: 6px;
+    text-align: center;
+    padding: 10px 0;
+  }
+
+  .event-date .day {
+    font-size: 1.5rem;
+    font-weight: 800;
+    display: block;
+    color: var(--orange);
+  }
+
+  .event-date .month {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #cdd9e5;
+  }
+
+  .event-info h3 {
+    font-size: 1.1rem;
+    margin-bottom: 6px;
+  }
+
+  .event-info p {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+  }
+
+  .tag {
+    display: inline-block;
+    background: #fff3e0;
+    color: var(--orange-dark);
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 3px 9px;
+    border-radius: 3px;
+    margin-bottom: 8px;
+  }
+
+  .rsvp {
+    border: 1.5px solid var(--squid-ink);
+    color: var(--squid-ink);
+    background: transparent;
+    padding: 9px 18px;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 0.85rem;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .rsvp:hover, .rsvp:focus-visible {
+    background: var(--squid-ink);
+    color: white;
+  }
+
+  footer {
+    background: var(--squid-ink);
+    color: #9fb3c8;
+    text-align: center;
+    padding: 28px 6vw;
+    font-size: 0.85rem;
+    margin-top: 40px;
+  }
+
+  footer span { color: var(--orange); }
+
+  @media (max-width: 640px) {
+    .event { grid-template-columns: 70px 1fr; }
+    .rsvp { grid-column: 1 / -1; margin-top: 8px; text-align: center; }
+    nav { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div class="brand-mark">cloud<span>groups</span></div>
+    <div class="brand-sub">AWS User Group Network</div>
+  </div>
+  <nav>
+    <a href="#events">Events</a>
+    <a href="#">Chapters</a>
+    <a href="#">Speak</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="eyebrow">Local &amp; Virtual Meetups</div>
+  <h1>Cloud events happening near you</h1>
+  <p>Talks, workshops, and hands-on labs run by AWS user groups. Meet other builders, learn from real deployments, and get your questions answered by people who've shipped it.</p>
+  <a class="hero-cta" href="#events">See upcoming events</a>
+</section>
+
+<main>
+  <div class="section-head" id="events">
+    <h2>Upcoming events</h2>
+    <span>4 events</span>
+  </div>
+
+  <div class="events">
+    <div class="event">
+      <div class="event-date"><span class="day">03</span><span class="month">Sep</span></div>
+      <div class="event-info">
+        <span class="tag">In person</span>
+        <h3>AWS User Group Casablanca Meetup #12</h3>
+        <p>EC2, Docker &amp; container basics for beginners · 6:30 PM · Casablanca</p>
+      </div>
+      <a class="rsvp" href="#">RSVP</a>
+    </div>
+
+    <div class="event">
+      <div class="event-date"><span class="day">10</span><span class="month">Sep</span></div>
+      <div class="event-info">
+        <span class="tag">Virtual</span>
+        <h3>Terraform on AWS: From Zero to VPC</h3>
+        <p>Hands-on workshop building a VPC with Terraform · 7:00 PM GMT · Online</p>
+      </div>
+      <a class="rsvp" href="#">RSVP</a>
+    </div>
+
+    <div class="event">
+      <div class="event-date"><span class="day">17</span><span class="month">Sep</span></div>
+      <div class="event-info">
+        <span class="tag">In person</span>
+        <h3>Rabat Cloud Nights: Kubernetes on EKS</h3>
+        <p>Deploying and scaling containerized apps on EKS · 6:00 PM · Rabat</p>
+      </div>
+      <a class="rsvp" href="#">RSVP</a>
+    </div>
+
+    <div class="event">
+      <div class="event-date"><span class="day">01</span><span class="month">Oct</span></div>
+      <div class="event-info">
+        <span class="tag">Virtual</span>
+        <h3>AWS Certification Study Jam SAA-C03</h3>
+        <p>Group study session covering exam domains &amp; practice questions · 8:00 PM GMT · Online</p>
+      </div>
+      <a class="rsvp" href="#">RSVP</a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  Built for practice &middot; served with <span>nginx</span> in Docker
+</footer>
+
+</body>
+</html>
