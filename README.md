@@ -2,11 +2,9 @@
 
 A containerized static website deployment demonstrating core Docker fundamentals on a cloud-hosted Linux environment: provisioning a virtual machine, installing a container runtime, and serving content through a production-grade web server all without a single line of application code touching the host directly.
 
-## Overview
-
-This project deploys a static HTML website inside an Nginx container running on an AWS EC2 (Ubuntu) instance. The site is served on port `8080` and reachable from any browser via the instance's public IP, with the site's source files bind-mounted from the host so updates are reflected instantly without rebuilding the image.
-
 ## Architecture
+
+<img src="./screenshots/architecture-diagram.png" width="800" alt="Architecture diagram: browser to EC2 to Docker to Nginx container">
 
 ```
  Browser (Public IP:8080)
@@ -28,8 +26,9 @@ This project deploys a static HTML website inside an Nginx container running on 
  │      ~/website/index.html      │
  └─────────────────────────────┘
 ```
+## Overview
 
-*(Diagram to be replaced with a proper AWS/Docker icon version see notes below.)*
+This project deploys a static HTML website inside an Nginx container running on an AWS EC2 (Ubuntu) instance. The site is served on port `8080` and reachable from any browser via the instance's public IP, with the site's source files bind-mounted from the host so updates are reflected instantly without rebuilding the image.
 
 ## Stack
 
@@ -73,7 +72,6 @@ Accessed the site from a browser using the EC2 instance's public IP on port 8080
 
 <img src="./screenshots/demo.mp4" width="800" alt="Live demo of the deployed site">
 
-*(Screen recording / GIF of the deployed site in action add `demo.gif` or `demo.mp4` to the `screenshots` folder.)*
 
 ## What This Demonstrates
 
